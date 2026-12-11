@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blessings for Poonam & Rishi</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#3a0812">
+<meta name="description" content="Poonam & Rishi are getting married, 16–18 January 2027. Watch live, send blessings and follow every ritual from anywhere.">
+<meta property="og:title" content="Blessings for Poonam & Rishi">
+<meta property="og:description" content="Join Poonam & Rishi's wedding from anywhere in the world, 16–18 January 2027.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<style>
+  .stats{display:flex;gap:28px;justify-content:center;margin-top:26px;font-family:var(--ui);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:#f6e3bd}
+  .stats b{display:block;font-family:var(--display);font-size:2.6rem;font-weight:500;letter-spacing:0;color:#fff;line-height:1}
+
+  /* Invitation-card form with wax seal */
+  section.form{max-width:640px;margin-left:auto;margin-right:auto;background:
+    linear-gradient(135deg,rgba(244,168,29,.08),transparent 40%),var(--paper)}
+  section.form::before{width:70px;height:70px;top:-35px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#d9435c,#9b1b30 55%,#5e0b18);box-shadow:0 6px 14px rgba(94,11,24,.45),inset 0 -3px 6px rgba(0,0,0,.3)}
+  section.form::after{content:"PR";position:absolute;top:-35px;left:50%;translate:-50% 0;width:70px;height:70px;display:grid;place-items:center;
+    font-family:var(--display);font-style:italic;font-weight:600;font-size:1.5rem;color:#f6d3a0;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+  section.form h2{margin-top:10px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  @media (max-width:560px){.two{grid-template-columns:1fr}}
+  .emojis{display:flex;gap:10px;flex-wrap:wrap}
+  .emojis button{width:50px;height:50px;padding:0;font-size:1.4rem;letter-spacing:0;background:#fff;color:inherit;box-shadow:inset 0 0 0 1px #e6d3ae}
+  .emojis button:hover{transform:translateY(-2px) scale(1.06);background:#fff}
+  .emojis button.on{background:radial-gradient(circle,#fff7e0,#fbe7b0);box-shadow:inset 0 0 0 2px var(--gold),0 6px 14px -6px rgba(156,107,35,.8)}
+  .send{text-align:center;margin-top:28px}
+  .send button{padding:16px 36px;font-size:.8rem}
+
+  /* Wall */
+  .head{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+  .head button{padding:10px 18px;font-size:.66rem}
+  #mode{text-align:center;margin:0 auto 30px;max-width:560px}
+  .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:44px 22px;align-items:start;padding-top:28px}
+  .wish{--c:var(--marigold);position:relative;margin:0;padding:40px 22px 20px;background:#fff;border-radius:18px;
+    box-shadow:0 1px 0 rgba(201,150,58,.4),0 18px 34px -22px rgba(58,8,18,.5);border-top:5px solid var(--c);
+    rotate:var(--tilt,0deg);transition:rotate .3s,transform .3s}
+  .wish:hover{rotate:0deg;transform:translateY(-4px) scale(1.02)}
+  .wish:nth-child(4n+1){--c:var(--marigold);--tilt:-1.2deg}
+  .wish:nth-child(4n+2){--c:var(--ruby);--tilt:1deg}
+  .wish:nth-child(4n+3){--c:var(--teal);--tilt:-.6deg}
+  .wish:nth-child(4n+4){--c:#b0306a;--tilt:1.4deg}
+  .wish .em{position:absolute;top:-28px;left:50%;translate:-50% 0;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;
+    background:radial-gradient(circle at 35% 30%,#fff,#fbf0d9);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--c),0 8px 16px -8px rgba(0,0,0,.4)}
+  .wish .msg{font-size:1.22rem;line-height:1.5;font-style:italic;text-align:center;color:#3b2125}
+  .wish .msg::before{content:"“";display:block;font-size:2.6rem;line-height:.6;color:var(--c);opacity:.6;font-style:normal}
+  .wish .from{font-family:var(--ui);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:14px}
+  .wish .from span{display:block;font-weight:400;letter-spacing:.06em;text-transform:none;font-size:.78rem;margin-top:2px}
+  .wish .vid{display:block;text-align:center;margin-top:10px;font-family:var(--ui);font-size:.78rem;font-weight:600;color:var(--c);text-decoration:none}
+  .wish.new{animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes pop{from{transform:scale(.6);opacity:0}}
+  .empty{text-align:center;color:var(--muted);font-style:italic}
+
+  .petal{position:fixed;top:-30px;z-index:50;font-size:24px;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+  @media print{
+    nav,section.form,.head,#mode,footer,.mandala,.toran,.hero-petals{display:none!important}
+    body{background:#fff} header.hero{padding:30px;background:none;color:var(--maroon)} header.hero::after{display:none}
+    section{box-shadow:none} .wish{rotate:0deg;box-shadow:none;border:1px solid #ddd}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">Wall of Blessings · आशीर्वाद</p>
+  <h1 id="names">Poonam & Rishi</h1>
+  <p class="sub">Every wish, from every corner of the world</p>
+  <div class="stats"><div><b id="nWishes">0</b>blessings</div><div><b id="nPlaces">0</b>places</div></div>
+</header>
+<nav class="top"><a href="index.html">← Hub</a><a href="#send">Send a blessing</a><a href="#wall-sec">Read blessings</a><a href="invite.html">Watch live</a></nav>
+<main>
+  <section class="form" id="send">
+    <h2>Send your blessing</h2>
+    <form id="f">
+      <div class="two">
+        <div><label for="name">Your name</label><input id="name" required maxlength="60" placeholder="e.g. Sharma family"></div>
+        <div><label for="city">Joining from</label><input id="city" maxlength="60" placeholder="e.g. Toronto, Canada"></div>
+      </div>
+      <label for="msg">Your message</label>
+      <textarea id="msg" required rows="4" maxlength="500" placeholder="Write a wish in any language…"></textarea>
+      <label for="vid">Video blessing link <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+      <input id="vid" type="url" placeholder="https://youtube.com/… or Google Drive / Instagram">
+      <label id="pickLbl">Pick a symbol</label>
+      <div class="emojis" id="emojis" role="group" aria-labelledby="pickLbl"></div>
+      <div class="send"><button type="submit">Send blessing 🌸</button></div>
+    </form>
+  </section>
+
+  <section id="wall-sec">
+    <h2>Blessings</h2>
+    <div class="head">
+      <button class="secondary" id="printBtn">Print keepsake book</button>
+      <button class="secondary" id="exportBtn">Export JSON</button>
+    </div>
+    <p class="muted" id="mode"></p>
+    <div class="wall" id="wall"></div>
+  </section>
+</main>
+<footer id="foot"></footer>
+<script>
+const W = window.WEDDING;
+const KEY = "pr-wishes";
+const EMOJIS = ["🌸","🪔","💐","❤️","🙏","✨","🎉","🌺"];
+let chosen = EMOJIS[0];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// ---- Storage backends: Supabase (shared) or this browser (fallback) ----
+const SHARED = Boolean(W.supabaseUrl && W.supabaseAnonKey);
+const api = SHARED ? {
+  base: W.supabaseUrl.replace(/\/$/, "") + "/rest/v1/wishes",
+  // Legacy anon keys are JWTs ("eyJ…") and go in Authorization too; new sb_publishable_ keys only go in apikey.
+  headers: { apikey: W.supabaseAnonKey, "Content-Type": "application/json",
+             ...(W.supabaseAnonKey.startsWith("eyJ") ? { Authorization: `Bearer ${W.supabaseAnonKey}` } : {}) },
+  async list(){
+    const r = await fetch(`${this.base}?select=name,city,msg,vid,em,created_at&order=created_at.desc&limit=500`, { headers: this.headers });
+    if (!r.ok) throw new Error(`Load failed (${r.status})`);
+    return (await r.json()).map(w => ({ ...w, at: Date.parse(w.created_at) }));
+  },
+  async add(w){
+    const body = { name: w.name, city: w.city || null, msg: w.msg, vid: w.vid || null, em: w.em };
+    const r = await fetch(this.base, { method: "POST", headers: { ...this.headers, Prefer: "return=minimal" }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(`Send failed (${r.status})`);
+  }
+} : {
+  async list(){
+    return JSON.parse(store.get(KEY) || "null") ?? [
+      {name:"Nani ji", city:"Jaipur", msg:"सदा सुखी रहो, खुश रहो। ढेर सारा आशीर्वाद!", em:"🙏", at:Date.now()-3600e3},
+      {name:"College gang", city:"Bengaluru", msg:"Finally! Can't wait to dance at the sangeet 💃", em:"🎉", at:Date.now()-1800e3}
+    ];
+  },
+  async add(w){ const all = await this.list(); all.push(w); store.set(KEY, JSON.stringify(all)); }
+};
+let wishes = [];
+let seen = new Set();
+const keyOf = w => `${w.name}|${w.at}`;
+const modeEl = document.getElementById("mode");
+const setMode = (extra = "") => modeEl.textContent = (SHARED
+  ? "🌍 Live wall — every guest sees the same blessings (refreshes every 15 seconds)."
+  : "Demo mode: wishes are stored in this browser only. Add Supabase keys to config.js to share them (see SETUP-BLESSINGS.md).") + (extra ? " " + extra : "");
+async function refresh(){
+  try { wishes = await api.list(); setMode(); render(); }
+  catch (e) { setMode("⚠️ " + e.message + " — retrying."); }
+}
+
+const em = document.getElementById("emojis");
+em.innerHTML = EMOJIS.map(e => `<button type="button" data-e="${e}" aria-label="${e}" aria-pressed="${e===chosen}" class="${e===chosen?"on":""}">${e}</button>`).join("");
+em.onclick = ev => { const b = ev.target.closest("button"); if(!b) return; chosen = b.dataset.e;
+  [...em.children].forEach(x => { x.classList.toggle("on", x===b); x.setAttribute("aria-pressed", x===b); }); };
+
+function render(){
+  document.getElementById("nWishes").textContent = wishes.length;
+  document.getElementById("nPlaces").textContent = new Set(wishes.map(w=>(w.city||"").trim().toLowerCase()).filter(Boolean)).size;
+  const first = seen.size === 0;
+  const sorted = wishes.slice().sort((a,b)=>b.at-a.at);
+  document.getElementById("wall").innerHTML = sorted.length ? sorted.map(w => `
+    <div class="wish${!first && !seen.has(keyOf(w)) ? " new" : ""}"><div class="em">${esc(w.em)}</div>
+      <div class="msg">${esc(w.msg)}</div>
+      ${w.vid && /^https?:\/\//i.test(w.vid) ? `<a class="vid" href="${esc(w.vid)}" target="_blank" rel="noopener">▶ Watch video blessing</a>` : ""}
+      <div class="from">${esc(w.name)}${w.city?`<span>${esc(w.city)}</span>`:""}</div></div>`).join("")
+    : `<p class="empty">Be the first to bless the couple 🌸</p>`;
+  sorted.forEach(w => seen.add(keyOf(w)));
+}
+function petals(e){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i=0;i<28;i++){ const p=document.createElement("div"); p.className="petal"; p.textContent=e;
+    p.style.left=Math.random()*100+"vw"; p.style.animationDuration=(2+Math.random()*3)+"s"; document.body.appendChild(p); setTimeout(()=>p.remove(),5200); }
+}
+document.getElementById("f").onsubmit = async ev => {
+  ev.preventDefault();
+  const form = ev.target, btn = form.querySelector("button[type=submit]");
+  const v = id => document.getElementById(id).value.trim();
+  const w = {name:v("name"), city:v("city"), msg:v("msg"), vid:v("vid"), em:chosen, at:Date.now()};
+  if (w.vid && !/^https?:\/\//i.test(w.vid)) { alert("Video link must start with http:// or https://"); return; }
+  btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    await api.add(w);
+    form.reset(); petals(chosen);
+    await refresh();
+    document.getElementById("wall-sec").scrollIntoView({behavior:"smooth"});
+  } catch (e) {
+    alert("Sorry, your blessing could not be sent. Please try again.\n" + e.message);
+  } finally { btn.disabled = false; btn.textContent = "Send blessing 🌸"; }
+};
+document.getElementById("printBtn").onclick = () => window.print();
+document.getElementById("exportBtn").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(wishes,null,2)],{type:"application/json"}));
+  a.download = "poonam-rishi-blessings.json"; a.click();
+};
+setMode(); refresh();
+if (SHARED) {
+  setInterval(() => { if (!document.hidden) refresh(); }, 15000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+}
+</script>
+<script src="decor.js"></script>
+</body>
+</html>

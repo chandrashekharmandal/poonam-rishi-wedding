@@ -21,14 +21,16 @@ The site is plain HTML/CSS/JS, so it needs no server and costs nothing to host. 
    gh auth login
    ```
    Choose *GitHub.com → HTTPS → Login with a web browser*. If it complains about `GITHUB_TOKEN`, run `unset GITHUB_TOKEN` first.
-3. Publish:
+3. Publish (this site uses the personal account):
    ```bash
-   ./publish.sh
+   GH_USER=chandrashekharmandal ./publish.sh
    ```
-   It creates the repository `poonam-rishi-wedding`, switches on GitHub Pages and prints your link (about 2 minutes). Use another name with `./publish.sh our-wedding`.
-4. **To update:** edit any file, run `./publish.sh` again.
+   It creates the repository `poonam-rishi-wedding` the first time, switches on GitHub Pages and prints your link (about 1–2 minutes). Use another name with `./publish.sh our-wedding`.
+4. **To update:** edit any file, run the same command again.
 
-Behind the scenes, `.github/workflows/pages.yml` publishes only the website files. Notes like this one and the `.sql` file stay in the repository but aren't on the site.
+Behind the scenes, only the website files (from `build.sh`) go to the `gh-pages` branch, which is what visitors see. The full source, including these notes, goes to `main`. Commits use your GitHub no-reply email, so no personal email is published.
+
+**Live now:** https://chandrashekharmandal.github.io/poonam-rishi-wedding/
 
 ## B. GitHub Pages without Terminal
 

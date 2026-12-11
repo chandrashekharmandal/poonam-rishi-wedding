@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ritual Guide — Poonam & Rishi</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#3a0812">
+<meta name="description" content="Poonam & Rishi are getting married, 16–18 January 2027. Watch live, send blessings and follow every ritual from anywhere.">
+<meta property="og:title" content="Ritual Guide — Poonam & Rishi">
+<meta property="og:description" content="Join Poonam & Rishi's wedding from anywhere in the world, 16–18 January 2027.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="couple-scene.js"></script>
+<style>
+  .intro{text-align:center;max-width:620px;margin:0 auto 26px;font-size:1.15rem;color:#5b4540}
+  .scene-wrap{margin:6px 0 10px}
+  .scene-note{text-align:center;margin-top:16px}
+  .bar{display:flex;gap:12px;max-width:560px;margin:0 auto 34px}
+  .bar input{flex:1;border-radius:999px;padding-left:44px;
+    background:#fffdf8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238a6f63' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13l4 4'/%3E%3C/svg%3E") 18px center no-repeat}
+  .bar button{white-space:nowrap;padding:12px 20px;font-size:.68rem}
+
+  /* Day chips */
+  .days{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:-8px 0 30px}
+  .days a{text-decoration:none;text-align:center;padding:10px 18px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px #ecdab8;color:var(--maroon);transition:.25s}
+  .days a:hover{background:var(--maroon);color:var(--gold-l)}
+  .days b{display:block;font-size:1.25rem;font-weight:600;line-height:1.1}
+  .days small{font-family:var(--ui);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+
+  #list{position:relative;counter-reset:r;padding-left:0}
+  #list::before{content:"";position:absolute;left:35px;top:20px;bottom:20px;width:2px;
+    background:repeating-linear-gradient(to bottom,var(--gold) 0 8px,transparent 8px 14px)}
+  .day{position:relative;z-index:1;display:flex;align-items:center;gap:16px;margin:34px 0 20px;scroll-margin-top:100px}
+  .day:first-child{margin-top:0}
+  .day .badge{flex:none;width:72px;height:72px;border-radius:20px;display:grid;place-content:center;text-align:center;line-height:1;
+    background:radial-gradient(ellipse at 50% 0,#8a2235,var(--wine));color:#fff;box-shadow:0 0 0 5px var(--paper),0 0 0 6px rgba(201,150,58,.7),0 12px 22px -12px rgba(58,8,18,.9)}
+  .day .badge b{font-family:var(--display);font-size:1.9rem;font-weight:500}
+  .day .badge small{font-family:var(--ui);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l);margin-top:3px}
+  .day h3{margin:0;font-size:1.7rem;color:var(--maroon);line-height:1.1}
+  .day p{margin:2px 0 0;font-family:var(--ui);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  .step{position:relative;counter-increment:r;padding-left:92px;margin:0 0 16px}
+  .step::before{content:counter(r,decimal-leading-zero);position:absolute;left:8px;top:12px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+    font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--wine);
+    background:radial-gradient(circle at 35% 30%,#fff3cf,#f3d58b 55%,#c9963a);box-shadow:0 0 0 5px var(--paper),0 0 0 6px rgba(201,150,58,.6),0 10px 20px -10px rgba(156,107,35,.9);z-index:1}
+  details{border-radius:20px;background:#fff;box-shadow:0 0 0 1px #f0e2c6,0 16px 30px -24px rgba(58,8,18,.5);overflow:hidden;transition:box-shadow .3s}
+  details[open]{box-shadow:0 0 0 1.5px var(--gold),0 22px 40px -24px rgba(58,8,18,.55)}
+  summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;padding:18px 22px}
+  summary::-webkit-details-marker{display:none}
+  summary .ico{font-size:2rem;width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:16px;background:#fbf0d9}
+  summary .t{flex:1}
+  summary .en{display:block;font-size:1.55rem;font-weight:600;color:var(--maroon);line-height:1.15}
+  summary .hiw{display:block;font-family:"Tiro Devanagari Hindi",var(--display);font-size:1.05rem;color:var(--saffron)}
+  summary .tag{display:inline-block;margin-top:4px;font-family:var(--ui);font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);background:#e3f1ef;border-radius:999px;padding:2px 9px}
+  summary .chev{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--maroon);box-shadow:inset 0 0 0 1px var(--gold);transition:rotate .3s,background .3s}
+  details[open] .chev{rotate:45deg;background:var(--maroon);color:var(--gold-l)}
+  .body{padding:0 26px 24px 90px;font-size:1.15rem;line-height:1.65;color:#3b2125;animation:open .45s ease}
+  .body .hi{font-family:"Tiro Devanagari Hindi",var(--display);font-size:1.05rem;color:#6b5048;border-left:3px solid var(--marigold);padding:4px 0 4px 14px;margin-top:14px;background:linear-gradient(90deg,#fff7e6,transparent)}
+  @keyframes open{from{opacity:0;transform:translateY(-6px)}}
+  @media (max-width:600px){
+    #list::before{left:27px}
+    .day .badge{width:56px;height:56px;border-radius:16px}
+    .day .badge b{font-size:1.5rem}
+    .day h3{font-size:1.35rem}
+    .step{padding-left:62px}
+    .step::before{left:6px;width:42px;height:42px;font-size:.95rem;top:16px}
+    summary{padding:14px 16px;gap:12px}
+    summary .ico{width:42px;height:42px;font-size:1.5rem}
+    .body{padding:0 18px 20px}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">16 – 18 January 2027</p>
+  <h1 id="names">Poonam & Rishi</h1>
+  <p class="sub">Three days, eleven rituals: the wedding journey, explained</p>
+</header>
+<nav class="top"><a href="index.html">← Hub</a><a href="#story">Our story</a><a href="#journey">Journey</a><a href="invite.html">Watch live</a><a href="wishes.html">Send blessings</a></nav>
+<main>
+  <section id="story">
+    <h2>Our story in motion</h2>
+    <div class="scene-wrap" id="scene"></div>
+    <p class="muted scene-note">Anime-style Poonam & Rishi. Their faces, hair and outfits will be redrawn from the couple's photos.</p>
+  </section>
+
+  <section id="journey">
+    <h2>The wedding journey</h2>
+    <p class="intro">Tap any ritual to learn what it means, and keep this page open beside the live stream.
+      <br><span class="muted">Customs vary by family and region, and the families may adapt these.</span></p>
+    <div class="days" id="days"></div>
+    <div class="bar">
+      <input id="q" type="search" placeholder="Search — fire, pond, turmeric…" aria-label="Search rituals">
+      <button class="secondary" id="toggleHi" aria-pressed="false">हिन्दी भी</button>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+<footer id="foot"></footer>
+<script>
+const DAYS = [
+  { date: "2027-01-16", title: "Mehendi & Sangeet", rituals: [
+    {i:"🌿",en:"Mehendi",hi:"मेहंदी",tag:"henna hands",
+     d:"Intricate henna designs are drawn on the bride's hands and feet. Tradition says the deeper the colour, the stronger the love. Some brides hide the groom's name in the pattern for him to find.",
+     h:"दुल्हन के हाथों-पैरों पर मेहंदी लगाई जाती है; गहरा रंग गहरे प्रेम का प्रतीक माना जाता है।"},
+    {i:"🎶",en:"Sangeet",hi:"संगीत",tag:"music dance night",
+     d:"An evening of music and dance where both families perform for each other. It's the perfect time to send video wishes and join the watch party.",
+     h:"नाच-गाने की शाम जहाँ दोनों परिवार मिलकर प्रस्तुति देते हैं।"}
+  ]},
+  { date: "2027-01-17", title: "Haldi & Pani Nathani", rituals: [
+    {i:"💛",en:"Haldi",hi:"हल्दी",tag:"turmeric paste",
+     d:"Family members apply turmeric paste to the bride and groom. It's believed to bless, purify and give a glow before the wedding, and it usually turns into a joyful, messy celebration.",
+     h:"परिवारजन दूल्हा-दुल्हन को हल्दी लगाते हैं — शुभता, शुद्धता और निखार के लिए।"},
+    {i:"🌙",en:"Pani Nathani",hi:"पानी नथनी",badge:"Night ritual",tag:"pond water night songs family tradition",
+     d:"A night-time family tradition. After dark, the family walks together to a nearby pond, singing traditional songs along the way, to offer prayers at the water and seek blessings for the couple before the wedding day.",
+     h:"रात में परिवारजन गीत गाते हुए पास के तालाब पर जाते हैं और विवाह से पहले जल की पूजा कर दूल्हा-दुल्हन के लिए आशीर्वाद माँगते हैं।"}
+  ]},
+  { date: "2027-01-18", title: "The wedding day", rituals: [
+    {i:"🥂",en:"Reception",hi:"रिसेप्शन",tag:"party dinner",
+     d:"A celebration where friends, colleagues and extended family gather to greet the couple and the families, with dinner and festivities.",
+     h:"मित्रों, सहकर्मियों और परिवार के साथ भोज और उत्सव।"},
+    {i:"🐎",en:"Baraat",hi:"बारात",tag:"groom procession horse",
+     d:"The groom arrives in a lively procession, often on a horse, with dancing friends, family and a band. The bride's family welcomes them at the venue.",
+     h:"दूल्हा नाचते-गाते बारातियों के साथ घोड़ी पर आता है; वधू पक्ष स्वागत करता है।"},
+    {i:"🤲",en:"Kanyadaan",hi:"कन्यादान",tag:"parents give hand",
+     d:"The bride's parents place her hand in the groom's, entrusting him to care for her. It is one of the most emotional moments of the ceremony.",
+     h:"वधू के माता-पिता उसका हाथ वर के हाथ में सौंपते हैं।"},
+    {i:"💐",en:"Jaimala",hi:"जयमाला",tag:"garland exchange varmala",
+     d:"The couple exchange flower garlands, signifying that they accept each other. Friends sometimes lift the bride or groom to make it playfully difficult!",
+     h:"दूल्हा-दुल्हन एक-दूसरे को वरमाला पहनाकर स्वीकार करते हैं।"},
+    {i:"🔥",en:"Pheras (Saat Phere)",hi:"सात फेरे",tag:"seven rounds sacred fire vows",
+     d:"The couple walk around the sacred fire (Agni) seven times. Each round is a vow: for nourishment, strength, prosperity, happiness, family, harmony and lifelong friendship. After this, they are married.",
+     h:"अग्नि के चारों ओर सात फेरे — हर फेरा एक वचन है। इसके बाद विवाह संपन्न होता है।"},
+    {i:"🔴",en:"Sindoor",hi:"सिंदूर",tag:"red powder mangalsutra",
+     d:"The groom applies vermilion (sindoor) to the parting of the bride's hair, and often ties a sacred necklace (mangalsutra). Both are symbols of marriage.",
+     h:"वर वधू की माँग में सिंदूर भरता है — विवाह का प्रतीक।"},
+    {i:"🌾",en:"Vidaai",hi:"विदाई",tag:"farewell bride leaves rice",
+     d:"The bride bids an emotional farewell to her family, throwing rice over her shoulder as a wish for her parents' home to stay prosperous.",
+     h:"दुल्हन भावुक विदाई लेती है और घर की समृद्धि के लिए पीछे चावल फेंकती है।"}
+  ]}
+];
+const dayFmt = (iso, o) => new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Kolkata", ...o}).format(new Date(iso + "T12:00:00+05:30"));
+
+// Animated scene, captions follow the journey
+CoupleScene.mount(document.getElementById("scene"), {
+  captions: DAYS.flatMap((d, di) => d.rituals.map(r => `Day ${di + 1} · ${dayFmt(d.date,{day:"numeric",month:"short"})} — ${r.i} ${r.en}`))
+});
+
+document.getElementById("days").innerHTML = DAYS.map((d, di) =>
+  `<a href="#day${di + 1}"><small>Day ${di + 1} · ${dayFmt(d.date,{weekday:"short"})}</small><b>${dayFmt(d.date,{day:"numeric",month:"short"})}</b><small>${d.title}</small></a>`).join("");
+
+let showHi = false;
+const open = new Set(["2-4"]); // Pheras open by default
+function render(){
+  const q = document.getElementById("q").value.toLowerCase();
+  let html = "";
+  DAYS.forEach((d, di) => {
+    const items = d.rituals.map((r, ri) => ({...r, key:`${di}-${ri}`})).filter(r => (r.en+r.hi+r.tag+r.d+(r.badge||"")).toLowerCase().includes(q));
+    if (!items.length) return;
+    html += `<div class="day" id="day${di + 1}"><div class="badge"><b>${dayFmt(d.date,{day:"numeric"})}</b><small>${dayFmt(d.date,{month:"short"})}</small></div>
+      <div><h3>${d.title}</h3><p>Day ${di + 1} · ${dayFmt(d.date,{weekday:"long"})}</p></div></div>`;
+    html += items.map(r => `
+      <div class="step${window.reveal ? "" : " reveal-item"}"><details data-k="${r.key}" ${open.has(r.key)?"open":""}>
+        <summary><span class="ico" aria-hidden="true">${r.i}</span><span class="t"><span class="en">${r.en}</span><span class="hiw">${r.hi}</span>${r.badge?`<span class="tag">${r.badge}</span>`:""}</span><span class="chev" aria-hidden="true">+</span></summary>
+        <div class="body"><p style="margin:0">${r.d}</p>${showHi?`<p class="hi">${r.h}</p>`:""}</div></details></div>`).join("");
+  });
+  document.getElementById("list").innerHTML = html || `<p class="muted" style="text-align:center">No ritual matches “${q.replace(/[<>&"]/g,"")}”.</p>`;
+  document.querySelectorAll("#list details").forEach(el => el.ontoggle = () => el.open ? open.add(el.dataset.k) : open.delete(el.dataset.k));
+  if (window.reveal) window.reveal();
+}
+document.getElementById("q").oninput = render;
+document.getElementById("toggleHi").onclick = e => { showHi = !showHi; e.target.setAttribute("aria-pressed", showHi); e.target.textContent = showHi?"Hide हिन्दी":"हिन्दी भी"; render(); };
+render();
+</script>
+<script src="decor.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poonam & Rishi — Live Wedding</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#3a0812">
+<meta name="description" content="Poonam & Rishi are getting married, 16–18 January 2027. Watch live, send blessings and follow every ritual from anywhere.">
+<meta property="og:title" content="Poonam & Rishi — Live Wedding">
+<meta property="og:description" content="Join Poonam & Rishi's wedding from anywhere in the world, 16–18 January 2027.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<style>
+  .langs{position:fixed;top:16px;right:16px;z-index:30}
+  .langs button{padding:9px 16px;font-size:.72rem;letter-spacing:.06em;text-transform:none;background:rgba(58,8,18,.55);color:var(--gold-l);
+    box-shadow:inset 0 0 0 1px rgba(243,213,139,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .langs button:hover{background:var(--gold-l);color:var(--wine)}
+  .date{font-size:1.45rem!important;letter-spacing:.04em;color:#fff!important}
+  .venue{font-family:var(--ui);font-size:.75rem!important;letter-spacing:.24em;text-transform:uppercase;opacity:.75}
+
+  /* Countdown: glowing diya rings */
+  .count{display:flex;gap:clamp(10px,3vw,22px);justify-content:center;margin-top:34px;flex-wrap:wrap}
+  .count div{width:clamp(76px,18vw,104px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;
+    background:radial-gradient(circle at 50% 35%,rgba(244,168,29,.28),rgba(58,8,18,.4) 70%);
+    box-shadow:inset 0 0 0 1px rgba(243,213,139,.55),0 0 0 5px rgba(243,213,139,.08),0 0 34px rgba(244,168,29,.25);
+    font-family:var(--ui);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#f6e3bd}
+  .count b{display:block;font-family:var(--display);font-size:clamp(2rem,6vw,2.8rem);font-weight:500;line-height:1;letter-spacing:0;color:#fff;margin-bottom:4px}
+  .count .live{width:auto;aspect-ratio:auto;border-radius:999px;padding:16px 30px;font-size:.9rem}
+
+  /* Arched stream window */
+  .frame{padding:9px;border-radius:340px 340px 22px 22px / 200px 200px 22px 22px;background:var(--gold-grad);box-shadow:0 30px 50px -28px rgba(58,8,18,.8)}
+  .frame > *{border-radius:332px 332px 15px 15px / 192px 192px 15px 15px;overflow:hidden}
+  .stream{display:block;aspect-ratio:16/10;width:100%;border:0;background:#1c0509}
+  .placeholder{aspect-ratio:16/10;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:60px 24px 30px;color:#f6e3bd;font-size:1.2rem;font-style:italic;
+    background:radial-gradient(ellipse at 50% 70%,rgba(244,168,29,.25),transparent 55%),radial-gradient(ellipse at 50% 40%,#5a1020,#1c0509 80%)}
+  .diya{position:relative;width:90px;height:70px}
+  .diya .bowl{position:absolute;bottom:0;left:5px;width:80px;height:34px;border-radius:0 0 50px 50px;background:linear-gradient(#e8a24a,#9c5a1c);box-shadow:inset 0 4px 0 rgba(255,255,255,.25)}
+  .diya .flame{position:absolute;bottom:30px;left:36px;width:18px;height:34px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    background:radial-gradient(ellipse at 50% 75%,#fff 0%,#ffe27a 30%,#f4a81d 60%,rgba(232,100,27,0) 75%);
+    filter:drop-shadow(0 0 14px #f4a81d);animation:flicker 1.6s ease-in-out infinite;transform-origin:50% 100%}
+  @keyframes flicker{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08,.94) rotate(2deg)}}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+  .note{text-align:center;max-width:560px;margin:22px auto 0;font-size:1.12rem;color:#5b4540}
+
+  /* Timeline */
+  .tzrow{max-width:360px;margin:0 auto 30px;text-align:center}
+  .timeline{list-style:none;margin:0;padding:0;position:relative}
+  .timeline::before{content:"";position:absolute;left:31px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--marigold),var(--rose),var(--gold))}
+  .timeline li{position:relative;display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;padding:14px 0}
+  .timeline .dot{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;z-index:1;
+    background:radial-gradient(circle at 35% 30%,#fff7e0,#f6e3bd 60%,#e9c98a);box-shadow:0 0 0 4px var(--paper),0 0 0 5px rgba(201,150,58,.6)}
+  .timeline .what{font-size:1.45rem;font-weight:600;color:var(--maroon);line-height:1.2}
+  .timeline .ist{font-family:var(--ui);font-size:.72rem;letter-spacing:.06em;color:var(--muted);margin-top:3px}
+  .timeline .when{text-align:right;font-family:var(--ui);font-size:.9rem;font-weight:600;color:var(--ink);background:#fbf0d9;border-radius:12px;padding:8px 12px;white-space:nowrap}
+  .timeline .when small{display:block;font-weight:500;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  @media (max-width:560px){
+    .timeline li{grid-template-columns:52px 1fr;gap:14px}
+    .timeline .dot{width:52px;height:52px;font-size:1.3rem}
+    .timeline::before{left:25px}
+    .timeline .when{grid-column:2;justify-self:start;text-align:left}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="langs"><button id="langBtn">हिन्दी</button></div>
+  <p class="kicker" data-t="together">Together with their families</p>
+  <h1 id="names">Poonam & Rishi</h1>
+  <p class="date" id="date"></p>
+  <p class="venue" id="venue"></p>
+  <div class="count" id="count" aria-live="off"></div>
+</header>
+<nav class="top"><a href="index.html">← Hub</a><a href="#live" data-t="watch">Watch live</a><a href="#schedule" data-t="schedule">Schedule</a><a href="wishes.html" data-t="bless">Send blessings</a><a href="ritual-guide.html" data-t="guide">Ritual guide</a></nav>
+<main>
+  <section id="live">
+    <h2 data-t="watch">Watch live</h2>
+    <div class="frame"><div id="streamBox"></div></div>
+    <p class="note" data-t="streamNote"></p>
+    <div class="actions">
+      <button id="calBtn" data-t="addCal">Add ceremony to my calendar</button>
+      <button class="secondary" id="shareBtn" data-t="share">Share this page</button>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <h2 data-t="schedule">Schedule</h2>
+    <div class="tzrow">
+      <label for="tz" data-t="yourTz">Show times in my timezone</label>
+      <select id="tz"></select>
+    </div>
+    <ol class="timeline" id="rows"></ol>
+  </section>
+</main>
+<footer id="foot"></footer>
+
+<script>
+const W = window.WEDDING;
+const ICONS = ["💛","🌿","🐎","🔥","🥂","✨","🪔","💐"];
+const T = {
+  en:{together:"Together with their families",watch:"Watch live",schedule:"Schedule",bless:"Send blessings",guide:"Ritual guide",
+      streamNote:"Can't be there in person? Join from anywhere in the world — the stream starts here on the day.",
+      addCal:"Add ceremony to my calendar",share:"Share this page",yourTz:"Show times in my timezone",india:"India",yours:"Your time",
+      d:"days",h:"hours",m:"min",s:"sec",live:"We're live! 🎉",soon:"The live stream will glow to life here before the ceremony.",copied:"Link copied!"},
+  hi:{together:"अपने परिवारों के आशीर्वाद के साथ",watch:"लाइव देखें",schedule:"कार्यक्रम",bless:"आशीर्वाद भेजें",guide:"रस्मों की जानकारी",
+      streamNote:"व्यक्तिगत रूप से नहीं आ पा रहे? दुनिया में कहीं से भी जुड़ें — शादी के दिन यहीं लाइव प्रसारण होगा।",
+      addCal:"कैलेंडर में जोड़ें",share:"यह पेज शेयर करें",yourTz:"मेरे समय क्षेत्र में समय दिखाएँ",india:"भारत",yours:"आपका समय",
+      d:"दिन",h:"घंटे",m:"मिनट",s:"सेकंड",live:"हम लाइव हैं! 🎉",soon:"समारोह से पहले लाइव प्रसारण यहीं शुरू होगा।",copied:"लिंक कॉपी हो गया!"}
+};
+let lang = store.get("lang") || "en";
+const t = k => T[lang][k];
+const loc = () => lang==="hi" ? "hi-IN" : "en-GB";
+
+function fmt(iso, tz, opts){
+  return new Intl.DateTimeFormat(loc(), {timeZone:tz, ...opts}).format(new Date(iso));
+}
+function render(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  document.getElementById("langBtn").textContent = lang==="en" ? "हिन्दी" : "English";
+  document.getElementById("date").textContent = fmt(W.ceremonyStart, "Asia/Kolkata", {dateStyle:"full"});
+  document.getElementById("venue").textContent = W.venue;
+  const tz = document.getElementById("tz").value;
+  document.getElementById("rows").innerHTML = W.events.map((e, i) => `
+    <li class="reveal-item"><div class="dot" aria-hidden="true">${e.icon || ICONS[i % ICONS.length]}</div>
+      <div><div class="what">${e.name[lang]}</div><div class="ist">${t("india")}: ${fmt(e.at,"Asia/Kolkata",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</div></div>
+      <div class="when"><small>${t("yours")}</small>${fmt(e.at,tz,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</div></li>`).join("");
+  const box = document.getElementById("streamBox");
+  box.innerHTML = W.liveStreamEmbed
+    ? `<iframe class="stream" src="${W.liveStreamEmbed}" title="Wedding live stream" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+    : `<div class="placeholder"><div class="diya" aria-hidden="true"><div class="flame"></div><div class="bowl"></div></div><div>${t("soon")}</div></div>`;
+  tick();
+  if (window.reveal) window.reveal();
+}
+function tick(){
+  const diff = new Date(W.ceremonyStart) - new Date();
+  const el = document.getElementById("count");
+  if (diff <= 0){ el.innerHTML = `<div class="live"><b>${t("live")}</b></div>`; return; }
+  const parts = [[86400000,"d"],[3600000,"h"],[60000,"m"],[1000,"s"]];
+  let r = diff;
+  el.innerHTML = parts.map(([ms,k]) => { const v = Math.floor(r/ms); r -= v*ms; return `<div><b>${String(v).padStart(2,"0")}</b>${t(k)}</div>`; }).join("");
+}
+
+const zones = ["Asia/Kolkata","America/New_York","America/Chicago","America/Los_Angeles","America/Toronto","Europe/London","Europe/Berlin","Asia/Dubai","Asia/Singapore","Australia/Sydney","Pacific/Auckland"];
+const mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
+if (!zones.includes(mine)) zones.unshift(mine);
+const sel = document.getElementById("tz");
+sel.innerHTML = zones.map(z => `<option ${z===mine?"selected":""}>${z}</option>`).join("");
+sel.onchange = render;
+
+document.getElementById("langBtn").onclick = () => { lang = lang==="en"?"hi":"en"; store.set("lang",lang); render(); };
+document.getElementById("shareBtn").onclick = async () => {
+  const data = {title:`${W.bride} & ${W.groom}`, text:`Join the wedding live! ${W.hashtag}`, url:location.href};
+  if (navigator.share) { try { await navigator.share(data); } catch(e){} }
+  else { await navigator.clipboard.writeText(location.href); alert(t("copied")); }
+};
+document.getElementById("calBtn").onclick = () => {
+  const s = new Date(W.ceremonyStart), e = new Date(s.getTime()+3*3600000);
+  const z = d => d.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//PoonamRishi//EN","BEGIN:VEVENT",`UID:${s.getTime()}@poonam-rishi`,`DTSTAMP:${z(new Date())}`,
+    `DTSTART:${z(s)}`,`DTEND:${z(e)}`,`SUMMARY:${W.bride} & ${W.groom} — Wedding (live)`,`LOCATION:${W.venue}`,`DESCRIPTION:Watch live: ${location.href}`,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  a.download = "poonam-rishi-wedding.ics"; a.click();
+};
+render(); setInterval(tick, 1000);
+</script>
+<script src="decor.js"></script>
+</body>
+</html>

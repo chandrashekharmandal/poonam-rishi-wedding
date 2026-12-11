@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found — Poonam & Rishi</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">Oops · यह पेज नहीं मिला</p>
+  <h1 id="names">Poonam & Rishi</h1>
+  <p class="sub">This page wandered off with the baraat.</p>
+  <p style="margin-top:26px"><a class="btn" id="home" href="index.html">Back to the wedding</a></p>
+</header>
+<footer id="foot"></footer>
+<script>
+  // On GitHub Pages a project site lives under /<repo>/, so send people to that folder's home page.
+  const parts = location.pathname.split("/").filter(Boolean);
+  if (location.hostname.endsWith("github.io") && parts.length) document.getElementById("home").href = "/" + parts[0] + "/";
+</script>
+<script src="decor.js"></script>
+</body>
+</html>
